@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>Luyện Nói B1</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  --primary:#1d4ed8; --primary-soft:#dbeafe; --red:#dc2626; --red-soft:#fee2e2;
+  --green:#15803d; --green-soft:#dcfce7; --yellow:#fef3c7; --yellow-text:#92400e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:19px;line-height:1.55}
+button,select,input{font:inherit}
+.top{position:sticky;top:0;z-index:10;background:var(--primary);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.top h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer}
+.top .back{font-size:22px;padding:4px 12px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 90px}
+.hidden{display:none!important}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.muted{color:var(--muted)} .small{font-size:16px}
+h2{font-size:23px;margin:4px 0 12px} h3{font-size:20px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;background:var(--primary);color:#fff;font-size:18px;font-weight:600;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--primary-soft);color:var(--primary)}
+.btn.green{background:var(--green)} .btn.red{background:var(--red)}
+.btn.gray{background:#e5e7eb;color:var(--text)}
+.btn.block{display:flex;width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1 1 140px}
+.icon-btn{border:0;background:var(--primary-soft);color:var(--primary);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-grid a{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:16px;padding:16px;text-decoration:none;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.07);min-height:120px}
+.home-grid a .ic{font-size:34px}
+.home-grid a b{font-size:19px}
+.home-grid a span{font-size:15px;color:var(--muted);line-height:1.35}
+.home-grid a.wide{grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;gap:14px}
+.progress{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:var(--green);width:0;transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:16px;cursor:pointer;color:var(--text)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:8px;padding:2px 8px;margin-bottom:6px}
+.q{font-size:21px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.q>div{flex:1}
+.ans{font-size:20px;display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.ans>div{flex:1}
+.kw{color:var(--red);font-weight:800}
+.ph{background:var(--yellow);color:var(--yellow-text);border-radius:6px;padding:0 3px;font-weight:700}
+.vi{margin-top:8px;color:#374151;background:#f9fafb;border-left:4px solid var(--primary);padding:8px 10px;border-radius:8px;font-size:18px}
+.vocab{margin-top:8px;font-size:16px;color:var(--muted)}
+.known-toggle{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:17px;cursor:pointer;user-select:none}
+.known-toggle input{width:24px;height:24px}
+.kwchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kwchip{border-radius:10px;padding:6px 12px;font-weight:700;font-size:18px;background:var(--red-soft);color:var(--red)}
+.kwchip.ok{background:var(--green-soft);color:var(--green)}
+.kwchip.neutral{background:#fff7ed;color:#c2410c;border:2px dashed #fdba74}
+.kwchip.wait{background:#f3f4f6;color:var(--muted)}
+/* flashcard */
+.flash{perspective:1200px;margin-bottom:14px}
+.flash-inner{position:relative;min-height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.1);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .hint{margin-top:auto;text-align:center;color:var(--muted);font-size:15px;padding-top:10px}
+.big-q{font-size:24px;font-weight:700;margin:auto 0;text-align:center}
+/* mock */
+.timer{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer.warn{color:var(--red)}
+.phase{text-align:center;font-weight:700;font-size:19px}
+.rec{margin-top:10px}
+.rec-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rec-row .btn{flex:1 1 200px}
+.rec-time{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+.rec-on{background:var(--red)!important;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.transcript{background:#f9fafb;border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:48px;font-size:18px}
+audio{width:100%;margin-top:6px}
+.score{font-size:20px;font-weight:800;margin:8px 0 2px}
+.notice{background:var(--yellow);color:var(--yellow-text);border-radius:12px;padding:10px 12px;font-size:16px;margin-bottom:12px}
+.notice.err{background:var(--red-soft);color:var(--red)}
+details summary{cursor:pointer;font-weight:700;color:var(--primary);padding:6px 0;font-size:18px}
+label.field{display:block;margin-bottom:14px}
+label.field>span{display:block;font-weight:700;margin-bottom:4px}
+label.field small{display:block;color:var(--muted);font-size:15px;font-weight:400}
+.input{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px;color:var(--text)}
+.input:focus{outline:none;border-color:var(--primary)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:17px;z-index:50;max-width:90vw;text-align:center}
+.steps{display:flex;gap:4px;margin-bottom:12px}
+.steps i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.steps i.done{background:var(--green)} .steps i.cur{background:var(--primary)}
+.phrase{display:flex;gap:12px;align-items:center}
+.phrase>div{flex:1}
+.phrase b{font-size:20px}
+.sum-item{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.center{text-align:center}
+@media (max-width:380px){body{font-size:18px}.home-grid a{min-height:110px;padding:12px}.timer{font-size:48px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="back hidden" id="backBtn" aria-label="Quay lại">‹</button>
+  <h1 id="title">Luyện Nói B1</h1>
+  <button id="speedBtn" title="Tốc độ đọc"></button>
+</header>
+<main id="app"></main>
+
+<script type="application/json" id="data">{
+ "exam": "B1 Speaking",
+ "note": "Chỗ [ngoặc vuông] là thông tin cá nhân cần người dùng điền.",
+ "commonQuestions": [
+  {
+   "question": "What is your name?",
+   "answer": "My name is Doanh.",
+   "keywords": [
+    "Doanh"
+   ],
+   "meaningVi": "Tên em là Doanh.",
+   "vocab": "name = tên"
+  },
+  {
+   "question": "Where are you from?",
+   "answer": "I am from [your hometown]. It is a quiet and beautiful place.",
+   "keywords": [
+    "[your hometown]",
+    "quiet",
+    "beautiful"
+   ],
+   "meaningVi": "Em đến từ [quê bạn]. Đó là một nơi yên tĩnh và đẹp.",
+   "vocab": "from = đến từ; quiet = yên tĩnh; beautiful = đẹp"
+  },
+  {
+   "question": "Are you studying or working now?",
+   "answer": "I am a student. I study telecommunications at Electric Power University.",
+   "keywords": [
+    "student",
+    "telecommunications",
+    "Electric Power University"
+   ],
+   "meaningVi": "Em là sinh viên. Em học ngành viễn thông ở Đại học Điện lực.",
+   "vocab": "student = sinh viên; telecommunications = viễn thông"
+  },
+  {
+   "question": "What do you like doing in your free time?",
+   "answer": "In my free time, I like reading novels and playing games. It helps me relax.",
+   "keywords": [
+    "free time",
+    "reading novels",
+    "playing games",
+    "relax"
+   ],
+   "meaningVi": "Lúc rảnh em thích đọc tiểu thuyết và chơi game. Nó giúp em thư giãn.",
+   "vocab": "free time = thời gian rảnh; novel = tiểu thuyết; relax = thư giãn"
+  }
+ ],
+ "tests": [
+  {
+   "id": 1,
+   "title": "Đề 01 — Health and fitness (Sức khỏe)",
+   "part1": [
+    {
+     "question": "Do you eat a healthy diet?",
+     "answer": "Yes, I try to. I eat a lot of vegetables and fruit, and I don't eat much fast food.",
+     "keywords": [
+      "vegetables",
+      "fruit",
+      "fast food"
+     ],
+     "meaningVi": "Có, em cố gắng. Em ăn nhiều rau và trái cây, ít ăn đồ ăn nhanh.",
+     "vocab": "healthy diet = chế độ ăn lành mạnh; vegetables = rau; fast food = đồ ăn nhanh"
+    },
+    {
+     "question": "Do you suffer from stress?",
+     "answer": "Sometimes, yes. I feel stressed before exams. I listen to music to relax.",
+     "keywords": [
+      "stressed",
+      "exams",
+      "listen to music"
+     ],
+     "meaningVi": "Đôi khi có. Em thấy căng thẳng trước kỳ thi. Em nghe nhạc để thư giãn.",
+     "vocab": "stress / stressed = căng thẳng; exam = kỳ thi"
+    },
+    {
+     "question": "What do you do to keep fit?",
+     "answer": "I go jogging in the park three times a week. Sometimes I play badminton.",
+     "keywords": [
+      "go jogging",
+      "three times a week",
+      "badminton"
+     ],
+     "meaningVi": "Em chạy bộ ở công viên 3 lần một tuần. Thỉnh thoảng em chơi cầu lông.",
+     "vocab": "keep fit = giữ dáng; jogging = chạy bộ; badminton = cầu lông"
+    }
+   ],
+   "part2": {
+    "task": "Talk about some ways to stay healthy and keep fit.",
+    "answer": "I'd like to talk about some ways to stay healthy. First, we should eat healthy food like vegetables and fruit, and drink a lot of water. We should not eat too much fast food. Second, some good exercises are jogging, swimming and cycling. We should exercise 30 minutes a day. Third, a good sleeping habit is to go to bed early and sleep 7 to 8 hours a night. Finally, to improve our mental health, we can talk with friends or listen to music. In conclusion, if we eat well, exercise and sleep well, we will be healthy.",
+    "keywords": [
+     "stay healthy",
+     "healthy food",
+     "vegetables",
+     "fruit",
+     "water",
+     "fast food",
+     "jogging",
+     "swimming",
+     "cycling",
+     "30 minutes a day",
+     "sleeping habit",
+     "go to bed early",
+     "7 to 8 hours",
+     "mental health",
+     "talk with friends",
+     "listen to music"
+    ],
+    "meaningVi": "Em xin nói về cách giữ sức khỏe. Thứ nhất, nên ăn đồ lành mạnh như rau, trái cây, uống nhiều nước, không ăn quá nhiều đồ ăn nhanh. Thứ hai, các bài tập tốt là chạy bộ, bơi, đạp xe, tập 30 phút mỗi ngày. Thứ ba, thói quen ngủ tốt là đi ngủ sớm, ngủ 7–8 tiếng. Cuối cùng, để cải thiện sức khỏe tinh thần, có thể nói chuyện với bạn bè hoặc nghe nhạc. Tóm lại, ăn tốt, tập luyện và ngủ đủ thì sẽ khỏe.",
+    "vocab": "stay healthy = giữ sức khỏe; exercise = tập thể dục; sleeping habit = thói quen ngủ; mental health = sức khỏe tinh thần"
+   },
+   "part3": [
+    {
+     "question": "On average, how much sleep is enough for babies, adults and old people?",
+     "answer": "Babies need about 14 hours. Adults need 7 to 8 hours. Old people need about 7 hours.",
+     "keywords": [
+      "Babies",
+      "14 hours",
+      "Adults",
+      "7 to 8 hours",
+      "Old people",
+      "7 hours"
+     ],
+     "meaningVi": "Trẻ sơ sinh cần khoảng 14 tiếng, người lớn 7–8 tiếng, người già khoảng 7 tiếng.",
+     "vocab": "baby = trẻ sơ sinh; adult = người lớn; old people = người già"
+    },
+    {
+     "question": "What are the benefits of having a routine for kids at school?",
+     "answer": "A routine helps kids learn better and be more organized. They also sleep well and feel less stressed.",
+     "keywords": [
+      "routine",
+      "learn better",
+      "organized",
+      "sleep well",
+      "stressed"
+     ],
+     "meaningVi": "Thời gian biểu giúp trẻ học tốt hơn, ngăn nắp hơn, ngủ ngon và bớt căng thẳng.",
+     "vocab": "routine = thời gian biểu, nếp sinh hoạt; organized = ngăn nắp; benefit = lợi ích"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Đề 02 — Achievement (Thành tích)",
+   "part1": [
+    {
+     "question": "Is it important to go to university? Why/Why not?",
+     "answer": "Yes, I think so. University gives us knowledge and helps us get a good job.",
+     "keywords": [
+      "knowledge",
+      "good job"
+     ],
+     "meaningVi": "Có. Đại học cho ta kiến thức và giúp có việc làm tốt.",
+     "vocab": "important = quan trọng; knowledge = kiến thức; good job = việc tốt"
+    },
+    {
+     "question": "How do you feel when you get high marks?",
+     "answer": "I feel very happy and proud. My parents are happy too.",
+     "keywords": [
+      "happy",
+      "proud",
+      "parents"
+     ],
+     "meaningVi": "Em thấy rất vui và tự hào. Bố mẹ em cũng vui.",
+     "vocab": "high marks = điểm cao; proud = tự hào"
+    },
+    {
+     "question": "What subject are you good at?",
+     "answer": "I am good at maths. I like solving problems.",
+     "keywords": [
+      "maths",
+      "solving problems"
+     ],
+     "meaningVi": "Em giỏi môn toán. Em thích giải bài toán.",
+     "vocab": "subject = môn học; be good at = giỏi về; solve problems = giải quyết vấn đề"
+    }
+   ],
+   "part2": {
+    "task": "Describe something you have achieved and you are proud of.",
+    "answer": "I'd like to talk about something I am proud of. It is passing the university entrance exam. I achieved it when I was 18 years old. To achieve it, I studied very hard. I studied every day, did many practice tests and asked my teachers for help. I am proud of it because the exam was very difficult, and now I can study at university. My parents were very proud of me too.",
+    "keywords": [
+     "proud",
+     "passing the university entrance exam",
+     "achieved",
+     "18 years old",
+     "studied very hard",
+     "every day",
+     "practice tests",
+     "teachers",
+     "difficult",
+     "university",
+     "parents"
+    ],
+    "meaningVi": "Em xin nói về điều em tự hào: đỗ kỳ thi đại học. Em đạt được năm 18 tuổi. Để đạt được, em học rất chăm, học mỗi ngày, làm nhiều đề thi thử và nhờ thầy cô giúp. Em tự hào vì kỳ thi rất khó, giờ em được học đại học. Bố mẹ em cũng rất tự hào.",
+    "vocab": "achieve = đạt được; proud of = tự hào về; entrance exam = kỳ thi tuyển sinh; practice test = đề thi thử"
+   },
+   "part3": [
+    {
+     "question": "What would you like to achieve in the next five years?",
+     "answer": "I want to graduate, get a good job in telecommunications, and save money to help my family.",
+     "keywords": [
+      "graduate",
+      "good job",
+      "telecommunications",
+      "save money"
+     ],
+     "meaningVi": "Em muốn tốt nghiệp, có việc tốt trong ngành viễn thông và tiết kiệm tiền giúp gia đình.",
+     "vocab": "graduate = tốt nghiệp; save money = tiết kiệm tiền"
+    },
+    {
+     "question": "Have your life goals changed since your childhood?",
+     "answer": "Yes. When I was a child, I wanted to be a [teacher]. Now I want to be an engineer because I like technology.",
+     "keywords": [
+      "child",
+      "[teacher]",
+      "engineer",
+      "technology"
+     ],
+     "meaningVi": "Có. Hồi nhỏ em muốn làm [giáo viên]. Giờ em muốn làm kỹ sư vì em thích công nghệ.",
+     "vocab": "life goal = mục tiêu sống; childhood = tuổi thơ; engineer = kỹ sư"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Đề 03 — Books (Sách)",
+   "part1": [
+    {
+     "question": "Do you like reading books?",
+     "answer": "Yes, I do. I read books in my free time because it helps me relax.",
+     "keywords": [
+      "free time",
+      "relax"
+     ],
+     "meaningVi": "Có. Em đọc sách lúc rảnh vì giúp em thư giãn.",
+     "vocab": "read = đọc; relax = thư giãn"
+    },
+    {
+     "question": "What kinds of books do you like?",
+     "answer": "I like novels, especially fantasy and adventure stories.",
+     "keywords": [
+      "novels",
+      "fantasy",
+      "adventure"
+     ],
+     "meaningVi": "Em thích tiểu thuyết, nhất là truyện giả tưởng và phiêu lưu.",
+     "vocab": "novel = tiểu thuyết; fantasy = giả tưởng; adventure = phiêu lưu"
+    },
+    {
+     "question": "Do you like paper books or online books?",
+     "answer": "I like paper books more because they are good for my eyes. But online books are cheaper.",
+     "keywords": [
+      "paper books",
+      "good for my eyes",
+      "cheaper"
+     ],
+     "meaningVi": "Em thích sách giấy hơn vì tốt cho mắt. Nhưng sách online rẻ hơn.",
+     "vocab": "paper book = sách giấy; online book = sách điện tử; cheap = rẻ"
+    }
+   ],
+   "part2": {
+    "task": "Describe a book you've recently read and enjoyed.",
+    "answer": "I'd like to talk about a book I read recently. It is \"Harry Potter\". It is a fantasy novel. It is about a boy called Harry. He learns that he is a wizard, and he goes to a magic school. There he makes good friends and fights a bad wizard. I enjoy it because the story is very exciting. It also teaches me about friendship and courage.",
+    "keywords": [
+     "recently",
+     "Harry Potter",
+     "fantasy novel",
+     "wizard",
+     "magic school",
+     "good friends",
+     "bad wizard",
+     "exciting",
+     "friendship",
+     "courage"
+    ],
+    "meaningVi": "Em xin nói về cuốn sách em mới đọc: Harry Potter. Đây là tiểu thuyết giả tưởng, kể về cậu bé Harry biết mình là phù thủy, vào trường phép thuật, có bạn tốt và chiến đấu với phù thủy xấu. Em thích vì truyện rất hấp dẫn và dạy em về tình bạn và lòng dũng cảm.",
+    "vocab": "recently = gần đây; wizard = phù thủy; magic = phép thuật; friendship = tình bạn; courage = lòng dũng cảm"
+   },
+   "part3": [
+    {
+     "question": "Do you agree that nowadays people do not like reading books as they used to?",
+     "answer": "Yes, I agree. Now people use smartphones and social media more. They watch videos instead of reading.",
+     "keywords": [
+      "smartphones",
+      "social media",
+      "watch videos"
+     ],
+     "meaningVi": "Đồng ý. Giờ người ta dùng điện thoại và mạng xã hội nhiều hơn, xem video thay vì đọc.",
+     "vocab": "nowadays = ngày nay; instead of = thay vì"
+    },
+    {
+     "question": "What kind of books do children read nowadays?",
+     "answer": "Children often read comic books, fairy tales and picture books.",
+     "keywords": [
+      "comic books",
+      "fairy tales",
+      "picture books"
+     ],
+     "meaningVi": "Trẻ em thường đọc truyện tranh, truyện cổ tích và sách tranh.",
+     "vocab": "comic book = truyện tranh; fairy tale = truyện cổ tích"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Đề 04 — Sport and leisure (Thể thao, giải trí)",
+   "part1": [
+    {
+     "question": "What is your most favourite sport?",
+     "answer": "My favourite sport is badminton. It is easy to play and fun.",
+     "keywords": [
+      "badminton",
+      "easy to play",
+      "fun"
+     ],
+     "meaningVi": "Môn em thích nhất là cầu lông. Dễ chơi và vui.",
+     "vocab": "favourite = yêu thích; badminton = cầu lông"
+    },
+    {
+     "question": "Can you name some winter sports?",
+     "answer": "Some winter sports are skiing, snowboarding and ice skating.",
+     "keywords": [
+      "winter sports",
+      "skiing",
+      "snowboarding",
+      "ice skating"
+     ],
+     "meaningVi": "Vài môn mùa đông: trượt tuyết, trượt ván tuyết, trượt băng.",
+     "vocab": "winter = mùa đông; skiing = trượt tuyết; ice skating = trượt băng"
+    },
+    {
+     "question": "Why do some people like going to the gym?",
+     "answer": "They go to the gym to keep fit, lose weight and build muscles.",
+     "keywords": [
+      "keep fit",
+      "lose weight",
+      "build muscles"
+     ],
+     "meaningVi": "Họ đến phòng gym để giữ dáng, giảm cân và tăng cơ.",
+     "vocab": "gym = phòng tập; lose weight = giảm cân; muscle = cơ bắp"
+    }
+   ],
+   "part2": {
+    "task": "Talk about one of your sport or leisure activities.",
+    "answer": "I'd like to talk about badminton. I play it three times a week, usually in the evening. I play at the sports centre near my house with my friends. I like it because it is good for my health. It helps me relax after studying. Also, I can meet my friends and have fun together.",
+    "keywords": [
+     "badminton",
+     "three times a week",
+     "evening",
+     "sports centre",
+     "friends",
+     "health",
+     "relax",
+     "meet my friends",
+     "fun"
+    ],
+    "meaningVi": "Em xin nói về cầu lông. Em chơi 3 lần một tuần, thường vào buổi tối, ở trung tâm thể thao gần nhà cùng bạn bè. Em thích vì tốt cho sức khỏe, giúp thư giãn sau giờ học, lại được gặp bạn và vui cùng nhau.",
+    "vocab": "how often = bao lâu một lần; three times a week = 3 lần/tuần; sports centre = trung tâm thể thao; health = sức khỏe"
+   },
+   "part3": [
+    {
+     "question": "Do you think outdoor activities are more beneficial than indoor activities?",
+     "answer": "Yes, I think so. Outdoor activities give us fresh air and sunlight, and we move more.",
+     "keywords": [
+      "Outdoor",
+      "fresh air",
+      "sunlight",
+      "move more"
+     ],
+     "meaningVi": "Có. Hoạt động ngoài trời cho ta không khí trong lành, ánh nắng và vận động nhiều hơn.",
+     "vocab": "outdoor = ngoài trời; indoor = trong nhà; fresh air = không khí trong lành"
+    },
+    {
+     "question": "What is the most popular leisure activity in your country?",
+     "answer": "In Vietnam, watching TV and using social media are very popular. Many people also play football.",
+     "keywords": [
+      "watching TV",
+      "using social media",
+      "football"
+     ],
+     "meaningVi": "Ở Việt Nam, xem TV và dùng mạng xã hội rất phổ biến. Nhiều người cũng chơi bóng đá.",
+     "vocab": "popular = phổ biến; leisure activity = hoạt động giải trí"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Đề 05 — Films (Phim)",
+   "part1": [
+    {
+     "question": "Do you like going to the cinema?",
+     "answer": "Yes, I do. The screen is big and the sound is great.",
+     "keywords": [
+      "screen",
+      "sound"
+     ],
+     "meaningVi": "Có. Màn hình lớn và âm thanh hay.",
+     "vocab": "cinema = rạp chiếu phim; screen = màn hình; sound = âm thanh"
+    },
+    {
+     "question": "Do you want to go alone or with your friends?",
+     "answer": "I want to go with my friends because it is more fun.",
+     "keywords": [
+      "with my friends",
+      "fun"
+     ],
+     "meaningVi": "Em muốn đi cùng bạn vì vui hơn.",
+     "vocab": "alone = một mình; with friends = với bạn"
+    },
+    {
+     "question": "Why do some people enjoy watching films online?",
+     "answer": "Because it is cheap and convenient. We can watch at home, any time.",
+     "keywords": [
+      "cheap",
+      "convenient",
+      "at home",
+      "any time"
+     ],
+     "meaningVi": "Vì rẻ và tiện. Có thể xem ở nhà, bất cứ lúc nào.",
+     "vocab": "convenient = tiện lợi; any time = bất cứ lúc nào"
+    }
+   ],
+   "part2": {
+    "task": "Describe one of your favourite films.",
+    "answer": "I'd like to talk about my favourite film, \"The Lion King\". It is about a young lion called Simba. His father dies, and Simba runs away. Later, he comes back to save his home. I watched it last year at home with my family. I felt sad at first but happy at the end. It is my favourite film because the music is beautiful and it teaches me about family and responsibility.",
+    "keywords": [
+     "The Lion King",
+     "Simba",
+     "dies",
+     "runs away",
+     "comes back",
+     "save his home",
+     "last year",
+     "at home",
+     "family",
+     "sad",
+     "happy",
+     "music",
+     "family",
+     "responsibility"
+    ],
+    "meaningVi": "Em xin nói về bộ phim yêu thích: Vua sư tử. Phim kể về chú sư tử Simba, bố mất nên Simba bỏ đi, sau đó quay về cứu quê hương. Em xem năm ngoái ở nhà với gia đình. Lúc đầu em thấy buồn nhưng cuối phim thì vui. Em thích vì nhạc hay và phim dạy về gia đình và trách nhiệm.",
+    "vocab": "lion = sư tử; run away = bỏ chạy; come back = quay lại; responsibility = trách nhiệm"
+   },
+   "part3": [
+    {
+     "question": "What are the differences between watching movies at home and in the cinema?",
+     "answer": "At the cinema, the screen is bigger and the sound is better, but it is expensive. At home, it is cheap and comfortable.",
+     "keywords": [
+      "cinema",
+      "bigger",
+      "better",
+      "expensive",
+      "home",
+      "cheap",
+      "comfortable"
+     ],
+     "meaningVi": "Ở rạp màn hình to, âm thanh hay nhưng đắt. Ở nhà thì rẻ và thoải mái.",
+     "vocab": "difference = sự khác biệt; expensive = đắt; comfortable = thoải mái"
+    },
+    {
+     "question": "What can we learn from watching movies?",
+     "answer": "We can learn about life, culture and history. We can also learn English.",
+     "keywords": [
+      "life",
+      "culture",
+      "history",
+      "learn English"
+     ],
+     "meaningVi": "Có thể học về cuộc sống, văn hóa, lịch sử, và học tiếng Anh.",
+     "vocab": "learn = học; culture = văn hóa; history = lịch sử"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Đề 06 — Social media (Mạng xã hội)",
+   "part1": [
+    {
+     "question": "Do you use social media networks? What are they?",
+     "answer": "Yes, I do. I use Facebook, Zalo and TikTok.",
+     "keywords": [
+      "Facebook",
+      "Zalo",
+      "TikTok"
+     ],
+     "meaningVi": "Có. Em dùng Facebook, Zalo và TikTok.",
+     "vocab": "social media = mạng xã hội"
+    },
+    {
+     "question": "How long do you spend on social networks every day?",
+     "answer": "I spend about three hours a day.",
+     "keywords": [
+      "three hours"
+     ],
+     "meaningVi": "Em dùng khoảng 3 tiếng mỗi ngày.",
+     "vocab": "spend = dành (thời gian); hour = giờ"
+    },
+    {
+     "question": "What problems may you have when you spend too much time on the Internet?",
+     "answer": "We can have eye problems and poor sleep, and we have less time to study.",
+     "keywords": [
+      "eye problems",
+      "poor sleep",
+      "less time"
+     ],
+     "meaningVi": "Có thể bị hại mắt, ngủ kém và ít thời gian học.",
+     "vocab": "problem = vấn đề; poor sleep = ngủ kém; less time = ít thời gian hơn"
+    }
+   ],
+   "part2": {
+    "task": "Describe something very interesting on social media.",
+    "answer": "I'd like to talk about something interesting I saw on social media. It was last week. I saw it on TikTok. It was a video about a man who cooks food for poor people for free every day. I think it was interesting because he is very kind. The video was touching, and it made me want to help other people.",
+    "keywords": [
+     "interesting",
+     "last week",
+     "TikTok",
+     "video",
+     "cooks food",
+     "poor people",
+     "free",
+     "kind",
+     "touching",
+     "help other people"
+    ],
+    "meaningVi": "Em xin nói về điều thú vị em thấy trên mạng xã hội. Tuần trước, trên TikTok, em xem video về một người đàn ông nấu ăn miễn phí cho người nghèo mỗi ngày. Em thấy thú vị vì ông ấy rất tốt bụng. Video cảm động và khiến em muốn giúp người khác.",
+    "vocab": "interesting = thú vị; poor people = người nghèo; for free = miễn phí; kind = tốt bụng; touching = cảm động"
+   },
+   "part3": [
+    {
+     "question": "Do you think social media is safe for children? Why/Why not?",
+     "answer": "No, I don't think so. Children can see bad content and talk to strangers. Parents should control it.",
+     "keywords": [
+      "bad content",
+      "strangers",
+      "Parents",
+      "control"
+     ],
+     "meaningVi": "Không. Trẻ có thể xem nội dung xấu, nói chuyện với người lạ. Bố mẹ nên kiểm soát.",
+     "vocab": "safe = an toàn; stranger = người lạ; control = kiểm soát"
+    },
+    {
+     "question": "What is the most popular social media in Vietnam? Why?",
+     "answer": "Facebook is the most popular because it is free and easy to use. Many people also use Zalo.",
+     "keywords": [
+      "Facebook",
+      "free",
+      "easy to use",
+      "Zalo"
+     ],
+     "meaningVi": "Facebook phổ biến nhất vì miễn phí và dễ dùng. Nhiều người cũng dùng Zalo.",
+     "vocab": "most popular = phổ biến nhất; easy to use = dễ dùng"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Đề 07 — Study (Học tập)",
+   "part1": [
+    {
+     "question": "What do you do to get good marks?",
+     "answer": "I study hard, do my homework, and review before exams.",
+     "keywords": [
+      "study hard",
+      "do my homework",
+      "review"
+     ],
+     "meaningVi": "Em học chăm, làm bài tập và ôn bài trước khi thi.",
+     "vocab": "good marks = điểm tốt; review = ôn tập; homework = bài tập về nhà"
+    },
+    {
+     "question": "Have you ever failed an exam?",
+     "answer": "Yes, once. I failed a maths exam because I didn't prepare well.",
+     "keywords": [
+      "failed",
+      "maths",
+      "prepare"
+     ],
+     "meaningVi": "Có, một lần. Em trượt bài thi toán vì chuẩn bị không tốt.",
+     "vocab": "fail = trượt; prepare = chuẩn bị"
+    },
+    {
+     "question": "Were you happy when you got into university?",
+     "answer": "Yes, I was very happy, and my parents were proud of me.",
+     "keywords": [
+      "happy",
+      "parents",
+      "proud"
+     ],
+     "meaningVi": "Có, em rất vui và bố mẹ tự hào về em.",
+     "vocab": "get into university = đỗ đại học; proud = tự hào"
+    }
+   ],
+   "part2": {
+    "task": "Talk about your favourite subject.",
+    "answer": "I'd like to talk about my favourite subject. It is maths. I started studying it when I was six, at primary school. I like it because it is logical and it helps me think clearly. It is very important to my life because I study telecommunications, and I use maths every day. It also helps me solve problems in life.",
+    "keywords": [
+     "subject",
+     "maths",
+     "six",
+     "primary school",
+     "logical",
+     "think clearly",
+     "important",
+     "telecommunications",
+     "every day",
+     "solve problems"
+    ],
+    "meaningVi": "Em xin nói về môn học yêu thích: toán. Em học từ năm 6 tuổi ở tiểu học. Em thích vì nó logic và giúp em suy nghĩ rõ ràng. Nó rất quan trọng vì em học viễn thông và dùng toán mỗi ngày. Toán cũng giúp em giải quyết vấn đề trong cuộc sống.",
+    "vocab": "subject = môn học; primary school = tiểu học; logical = logic; important = quan trọng"
+   },
+   "part3": [
+    {
+     "question": "Why did you choose to go to university?",
+     "answer": "I want to get more knowledge and a good job in the future.",
+     "keywords": [
+      "knowledge",
+      "good job",
+      "future"
+     ],
+     "meaningVi": "Em muốn có thêm kiến thức và việc làm tốt trong tương lai.",
+     "vocab": "choose = chọn; future = tương lai"
+    },
+    {
+     "question": "What is your plan after graduation?",
+     "answer": "I want to find a job in a telecom company and learn more skills.",
+     "keywords": [
+      "job",
+      "telecom company",
+      "learn more skills"
+     ],
+     "meaningVi": "Em muốn tìm việc ở công ty viễn thông và học thêm kỹ năng.",
+     "vocab": "plan = kế hoạch; graduation = tốt nghiệp; skill = kỹ năng"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Đề 08 — Electronic devices (Thiết bị điện tử)",
+   "part1": [
+    {
+     "question": "Do you have a smartphone?",
+     "answer": "Yes, I do. I use it every day.",
+     "keywords": [
+      "every day"
+     ],
+     "meaningVi": "Có. Em dùng nó mỗi ngày.",
+     "vocab": "smartphone = điện thoại thông minh"
+    },
+    {
+     "question": "What functions of the phone do you use most of the time?",
+     "answer": "I use it for calling, messaging, social media and watching videos.",
+     "keywords": [
+      "calling",
+      "messaging",
+      "social media",
+      "watching videos"
+     ],
+     "meaningVi": "Em dùng để gọi điện, nhắn tin, vào mạng xã hội và xem video.",
+     "vocab": "function = chức năng; call = gọi; message = nhắn tin"
+    },
+    {
+     "question": "How often do you use the phone to talk to your friends and family?",
+     "answer": "I talk to my family every day and to my friends a few times a week.",
+     "keywords": [
+      "family",
+      "every day",
+      "friends"
+     ],
+     "meaningVi": "Em nói chuyện với gia đình mỗi ngày, với bạn vài lần một tuần.",
+     "vocab": "how often = bao lâu một lần; every day = mỗi ngày"
+    }
+   ],
+   "part2": {
+    "task": "Talk about your favourite electronic device.",
+    "answer": "I'd like to talk about my favourite electronic device. It is my laptop. I have had it for three years. It is my favourite because I use it every day for studying. I write reports and search for information. I also use it to watch films and play games to relax. It is very useful for me.",
+    "keywords": [
+     "electronic device",
+     "laptop",
+     "three years",
+     "every day",
+     "studying",
+     "reports",
+     "search for information",
+     "watch films",
+     "play games",
+     "useful"
+    ],
+    "meaningVi": "Em xin nói về thiết bị điện tử yêu thích: chiếc laptop. Em có nó được 3 năm. Em thích vì dùng mỗi ngày để học, viết báo cáo và tìm thông tin. Em cũng xem phim và chơi game để thư giãn. Nó rất hữu ích.",
+    "vocab": "electronic device = thiết bị điện tử; laptop = máy tính xách tay; report = báo cáo; useful = hữu ích"
+   },
+   "part3": [
+    {
+     "question": "What would you do if you didn't have your phone for a week?",
+     "answer": "I would feel bored at first. I would read books, go out with friends and talk to my family more.",
+     "keywords": [
+      "bored",
+      "read books",
+      "go out",
+      "talk"
+     ],
+     "meaningVi": "Lúc đầu em sẽ thấy chán. Em sẽ đọc sách, đi chơi với bạn và nói chuyện với gia đình nhiều hơn.",
+     "vocab": "bored = chán; go out = ra ngoài chơi"
+    },
+    {
+     "question": "What are the disadvantages of technology in your opinion?",
+     "answer": "People spend too much time on screens. It is bad for our eyes and sleep, and people talk less face to face.",
+     "keywords": [
+      "too much time",
+      "screens",
+      "eyes",
+      "sleep",
+      "talk less"
+     ],
+     "meaningVi": "Người ta dành quá nhiều thời gian cho màn hình, hại mắt và giấc ngủ, ít nói chuyện trực tiếp.",
+     "vocab": "disadvantage = nhược điểm; screen = màn hình; face to face = trực tiếp"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Đề 09 — Inventions (Phát minh)",
+   "part1": [
+    {
+     "question": "What famous inventors do you know?",
+     "answer": "I know Thomas Edison. He invented the light bulb. I also know Alexander Graham Bell. He invented the telephone.",
+     "keywords": [
+      "Thomas Edison",
+      "light bulb",
+      "Alexander Graham Bell",
+      "telephone"
+     ],
+     "meaningVi": "Em biết Thomas Edison, người phát minh bóng đèn, và Alexander Graham Bell, người phát minh điện thoại.",
+     "vocab": "inventor = nhà phát minh; invent = phát minh; light bulb = bóng đèn"
+    },
+    {
+     "question": "When did you buy or get your first mobile phone?",
+     "answer": "I got my first mobile phone when I was [15]. My parents gave it to me.",
+     "keywords": [
+      "[15]",
+      "parents"
+     ],
+     "meaningVi": "Em có điện thoại đầu tiên năm [15] tuổi. Bố mẹ tặng em.",
+     "vocab": "first = đầu tiên; mobile phone = điện thoại di động"
+    },
+    {
+     "question": "Do you use the Internet?",
+     "answer": "Yes, I use it every day for studying and entertainment.",
+     "keywords": [
+      "every day",
+      "studying",
+      "entertainment"
+     ],
+     "meaningVi": "Có, em dùng mỗi ngày để học và giải trí.",
+     "vocab": "Internet = mạng; entertainment = giải trí"
+    }
+   ],
+   "part2": {
+    "task": "Talk about the most important invention.",
+    "answer": "I'd like to talk about the most important invention. It is the Internet. It started in the USA in the 1960s, and many scientists worked on it. It is the most important because we can find information quickly and communicate with people around the world. We can also study and work online. Finally, we can shop and pay bills online.",
+    "keywords": [
+     "invention",
+     "Internet",
+     "USA",
+     "1960s",
+     "scientists",
+     "find information",
+     "communicate",
+     "study",
+     "work online",
+     "shop",
+     "pay bills"
+    ],
+    "meaningVi": "Em xin nói về phát minh quan trọng nhất: Internet. Nó bắt đầu ở Mỹ vào những năm 1960, nhiều nhà khoa học cùng làm ra. Nó quan trọng nhất vì ta tìm thông tin nhanh, liên lạc với mọi người trên thế giới, học và làm việc online, mua sắm và trả hóa đơn online.",
+    "vocab": "invention = phát minh; scientist = nhà khoa học; communicate = liên lạc; online = trực tuyến"
+   },
+   "part3": [
+    {
+     "question": "Can you tell the names of some technical equipment in your house?",
+     "answer": "There is a TV, a fridge, a washing machine, an air conditioner and a computer.",
+     "keywords": [
+      "TV",
+      "fridge",
+      "washing machine",
+      "air conditioner",
+      "computer"
+     ],
+     "meaningVi": "Nhà em có TV, tủ lạnh, máy giặt, điều hòa và máy tính.",
+     "vocab": "fridge = tủ lạnh; washing machine = máy giặt; air conditioner = điều hòa"
+    },
+    {
+     "question": "What is the most helpful application for your studying?",
+     "answer": "Google is the most helpful. I can find information quickly. I also use Google Translate for English.",
+     "keywords": [
+      "Google",
+      "find information",
+      "Google Translate"
+     ],
+     "meaningVi": "Google hữu ích nhất, giúp tìm thông tin nhanh. Em cũng dùng Google Dịch để học tiếng Anh.",
+     "vocab": "application = ứng dụng; helpful = hữu ích; translate = dịch"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Đề 10 — Family (Gia đình)",
+   "part1": [
+    {
+     "question": "Who is the funniest person in your family?",
+     "answer": "My father is the funniest. He always tells jokes.",
+     "keywords": [
+      "father",
+      "funniest",
+      "jokes"
+     ],
+     "meaningVi": "Bố em hài hước nhất. Bố luôn kể chuyện cười.",
+     "vocab": "funny / funniest = hài hước (nhất); joke = chuyện cười"
+    },
+    {
+     "question": "Does your family often get together every day?",
+     "answer": "Yes, we often have dinner together every evening.",
+     "keywords": [
+      "dinner together"
+     ],
+     "meaningVi": "Có, nhà em thường ăn tối cùng nhau mỗi tối.",
+     "vocab": "get together = quây quần; dinner = bữa tối"
+    },
+    {
+     "question": "Do you often take advice from your parents?",
+     "answer": "Yes, I do, because my parents have a lot of experience.",
+     "keywords": [
+      "parents",
+      "experience"
+     ],
+     "meaningVi": "Có, vì bố mẹ có nhiều kinh nghiệm.",
+     "vocab": "advice = lời khuyên; experience = kinh nghiệm"
+    }
+   ],
+   "part2": {
+    "task": "Describe a memorable family experience.",
+    "answer": "I'd like to talk about a memorable family experience. It was our trip to the beach last summer. I went with my whole family. We swam in the sea, ate seafood and took many photos. I felt very happy and relaxed. It was memorable because we were together and had a lot of fun. We don't often have time to travel together.",
+    "keywords": [
+     "memorable",
+     "trip to the beach",
+     "last summer",
+     "my whole family",
+     "swam",
+     "ate seafood",
+     "took many photos",
+     "happy",
+     "relaxed",
+     "together",
+     "fun"
+    ],
+    "meaningVi": "Em xin nói về một trải nghiệm đáng nhớ cùng gia đình: chuyến đi biển mùa hè năm ngoái với cả nhà. Cả nhà bơi, ăn hải sản và chụp nhiều ảnh. Em rất vui và thư giãn. Đáng nhớ vì cả nhà ở bên nhau và rất vui, vì nhà em ít khi có thời gian đi chơi cùng nhau.",
+    "vocab": "memorable = đáng nhớ; trip = chuyến đi; beach = bãi biển; seafood = hải sản; together = cùng nhau"
+   },
+   "part3": [
+    {
+     "question": "Who is the person you admire most in your family and why?",
+     "answer": "I admire my mother most. She works hard and takes care of our family.",
+     "keywords": [
+      "admire",
+      "mother",
+      "works hard",
+      "takes care of"
+     ],
+     "meaningVi": "Em ngưỡng mộ mẹ nhất. Mẹ làm việc chăm chỉ và chăm lo cho gia đình.",
+     "vocab": "admire = ngưỡng mộ; take care of = chăm sóc"
+    },
+    {
+     "question": "Do you have a large or small family?",
+     "answer": "I have a small family. There are [four] people: my father, my mother, [my brother/sister] and me.",
+     "keywords": [
+      "small family",
+      "[four] people",
+      "[my brother/sister]"
+     ],
+     "meaningVi": "Nhà em là gia đình nhỏ, có [4] người: bố, mẹ, [anh/chị/em] và em.",
+     "vocab": "large = lớn; small = nhỏ; people = người"
+    }
+   ]
+  }
+ ],
+ "usefulPhrases": [
+  {
+   "en": "Could you repeat that, please?",
+   "vi": "Thầy/cô nhắc lại câu hỏi được không ạ?"
+  },
+  {
+   "en": "That's an interesting question.",
+   "vi": "Đây là câu hỏi thú vị (để có thời gian nghĩ)."
+  },
+  {
+   "en": "Let me think...",
+   "vi": "Để em nghĩ một chút..."
+  },
+  {
+   "en": "In my opinion, ...",
+   "vi": "Theo ý kiến của em, ..."
+  },
+  {
+   "en": "I think ... because ...",
+   "vi": "Em nghĩ ... vì ..."
+  },
+  {
+   "en": "For example, ...",
+   "vi": "Ví dụ, ..."
+  },
+  {
+   "en": "I'd like to talk about ...",
+   "vi": "Em xin nói về ... (mở đầu Part 2)"
+  },
+  {
+   "en": "First, ... Second, ... Finally, ...",
+   "vi": "Thứ nhất... Thứ hai... Cuối cùng..."
+  },
+  {
+   "en": "That's all. Thank you.",
+   "vi": "Em xin hết. Em cảm ơn."
+  }
+ ]
+}</script>
+<script>
+"use strict";
+/* ================= DỮ LIỆU ================= */
+const DATA = JSON.parse(document.getElementById('data').textContent);
+
+/* ================= LƯU TRỮ ================= */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let profile = store.get('b1_profile', {}) || {};
+let known = new Set(store.get('b1_known', []) || []);
+let settings = Object.assign({ slow:false, showText:true }, store.get('b1_settings', {}) || {});
+const saveKnown = () => store.set('b1_known', [...known]);
+const saveSettings = () => store.set('b1_settings', settings);
+
+/* ================= DANH SÁCH CÂU HỎI ================= */
+const ITEMS = [];
+DATA.commonQuestions.forEach((q, i) => ITEMS.push(Object.assign({ id:'c'+i, part:'common', label:'Câu hỏi chung '+(i+1) }, q)));
+DATA.tests.forEach(t => {
+  t.part1.forEach((q, i) => ITEMS.push(Object.assign({ id:'t'+t.id+'-p1-'+i, part:'p1', testId:t.id, label:'Part 1 – Câu '+(i+1) }, q)));
+  ITEMS.push(Object.assign({ id:'t'+t.id+'-p2', part:'p2', testId:t.id, label:'Part 2 – Bài nói', question:t.part2.task }, t.part2));
+  t.part3.forEach((q, i) => ITEMS.push(Object.assign({ id:'t'+t.id+'-p3-'+i, part:'p3', testId:t.id, label:'Part 3 – Câu '+(i+1) }, q)));
+});
+const itemsOf = sec => sec === 'common' ? ITEMS.filter(x => x.part === 'common')
+  : sec === 'all' ? ITEMS : ITEMS.filter(x => x.testId === Number(sec));
+const testById = id => DATA.tests.find(t => t.id === Number(id));
+
+/* ================= THAY THÔNG TIN CÁ NHÂN ================= */
+const NUM_EN = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
+const JOBS = [
+  ['teacher','giáo viên'],['doctor','bác sĩ'],['nurse','y tá'],['engineer','kỹ sư'],['police officer','cảnh sát'],
+  ['singer','ca sĩ'],['footballer','cầu thủ bóng đá'],['pilot','phi công'],['artist','họa sĩ'],['chef','đầu bếp'],
+  ['scientist','nhà khoa học'],['businessman','doanh nhân']
+];
+const SIBS = [
+  ['my younger brother','em trai'],['my younger sister','em gái'],['my older brother','anh trai'],['my older sister','chị gái'],
+  ['my brother and my sister','anh/em trai và chị/em gái'],['my two brothers','hai anh/em trai'],['my two sisters','hai chị/em gái']
+];
+const has = v => v !== undefined && v !== null && String(v).trim() !== '';
+function personalize(s){
+  if (typeof s !== 'string') return s;
+  const p = profile;
+  let out = s;
+  if (has(p.jobEn)) out = out.replace(/\b(a|an) \[teacher\]/g, (m, art) => (/^[aeiou]/i.test(p.jobEn.trim()) ? 'an ' : 'a ') + p.jobEn.trim());
+  const fam = has(p.family) ? parseInt(p.family, 10) : NaN;
+  const map = {
+    '[your hometown]': p.hometown, '[quê bạn]': p.hometown,
+    '[teacher]': p.jobEn, '[giáo viên]': p.jobVi,
+    '[15]': p.phoneAge,
+    '[four]': isNaN(fam) ? '' : (NUM_EN[fam] || String(fam)), '[4]': isNaN(fam) ? '' : String(fam),
+    '[my brother/sister]': p.sibEn, '[anh/chị/em]': p.sibVi
+  };
+  for (const k in map) if (has(map[k])) out = out.split(k).join(String(map[k]).trim());
+  if (has(p.name)) out = out.replace(/\bDoanh\b/g, p.name.trim());
+  return out;
+}
+function P(item){ // bản đã cá nhân hóa của 1 câu
+  return {
+    question: personalize(item.question), answer: personalize(item.answer),
+    keywords: (item.keywords || []).map(personalize), meaningVi: personalize(item.meaningVi), vocab: item.vocab
+  };
+}
+
+/* ================= HIỂN THỊ ================= */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const markPh = html => html.replace(/\[([^\]<]+)\]/g, '<span class="ph">[$1]</span>');
+function highlight(text, keywords){
+  const lower = text.toLowerCase(), ranges = [];
+  [...keywords].sort((a, b) => b.length - a.length).forEach(k => {
+    const kl = k.toLowerCase().trim(); if (!kl) return;
+    let i = 0;
+    while ((i = lower.indexOf(kl, i)) !== -1){
+      const end = i + kl.length;
+      const before = i === 0 ? ' ' : lower[i-1], after = end >= lower.length ? ' ' : lower[end];
+      const wordOk = !/[a-z0-9]/.test(before) || /^[^a-z0-9]/.test(kl);
+      const wordOk2 = !/[a-z0-9]/.test(after) || /[^a-z0-9]$/.test(kl);
+      if (wordOk && wordOk2 && !ranges.some(r => i < r[1] && end > r[0])) ranges.push([i, end]);
+      i = end;
+    }
+  });
+  ranges.sort((a, b) => a[0] - b[0]);
+  let html = '', pos = 0;
+  ranges.forEach(([s, e]) => { html += esc(text.slice(pos, s)) + '<b class="kw">' + esc(text.slice(s, e)) + '</b>'; pos = e; });
+  html += esc(text.slice(pos));
+  return markPh(html);
+}
+function toast(msg){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+}
+const hasPlaceholder = s => /\[[^\]]+\]/.test(s || '');
+
+/* ================= ĐỌC TIẾNG ANH (speechSynthesis) ================= */
+const TTS_OK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voices = [], speakToken = 0;
+function loadVoices(){ try{ voices = speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
+if (TTS_OK){ loadVoices(); try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){} }
+function pickVoice(){
+  const en = voices.filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang));
+  return en.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Microsoft/i.test(v.name))
+      || en.find(v => /en[-_]US/i.test(v.lang)) || en.find(v => /en[-_]GB/i.test(v.lang)) || en[0] || null;
+}
+function stopSpeak(){ speakToken++; if (TTS_OK) try{ speechSynthesis.cancel(); }catch(e){} }
+function speak(text, onend){
+  const done = typeof onend === 'function' ? onend : () => {};
+  if (!TTS_OK){ toast('Trình duyệt không hỗ trợ đọc tiếng Anh'); done(); return; }
+  stopSpeak();
+  const my = ++speakToken;
+  const clean = String(text).replace(/[\[\]]/g, '');
+  const parts = clean.match(/[^.!?]+[.!?]*/g) || [clean]; // chia câu để tránh lỗi đọc câu dài
+  let i = 0;
+  const next = () => {
+    if (my !== speakToken) return;
+    if (i >= parts.length){ done(); return; }
+    const seg = parts[i++].trim(); if (!seg){ next(); return; }
+    const u = new SpeechSynthesisUtterance(seg);
+    u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v;
+    u.rate = settings.slow ? 0.7 : 0.95;
+    u.onend = next; u.onerror = next;
+    try{ speechSynthesis.speak(u); }catch(e){ done(); }
+  };
+  next();
+}
+function unlockTTS(){ // iOS cần gọi trong lần chạm đầu
+  if (!TTS_OK) return;
+  try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
+}
+function updateSpeedBtn(){ document.getElementById('speedBtn').textContent = settings.slow ? '🐢 Chậm' : '🔊 Bình thường'; }
+document.getElementById('speedBtn').onclick = () => {
+  settings.slow = !settings.slow; saveSettings(); updateSpeedBtn();
+  toast(settings.slow ? 'Tốc độ đọc: Chậm' : 'Tốc độ đọc: Bình thường');
+};
+updateSpeedBtn();
+document.addEventListener('click', e => { // nút 🔊 dùng data-say
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  e.stopPropagation(); speak(b.getAttribute('data-say'));
+});
+const sayBtn = text => `<button class="icon-btn" data-say="${esc(text)}" aria-label="Nghe">🔊</button>`;
+
+/* ================= SO KHỚP TỪ KHÓA ================= */
+const NUMW = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,hundred:100};
+const SKIP = new Set(['a','an','the','to']);
+function tokens(s){
+  return String(s).toLowerCase().replace(/[\[\]]/g, '').replace(/[’`]/g, "'").replace(/[^a-z0-9']+/g, ' ')
+    .split(' ').filter(Boolean).map(w => NUMW[w] !== undefined ? String(NUMW[w]) : w);
+}
+function tokMatch(a, b){
+  if (a === b) return true;
+  const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+  return s.length >= 4 && l.startsWith(s) && l.length - s.length <= 3;
+}
+function checkKeywords(transcript, keywords){
+  const said = tokens(transcript);
+  return keywords.map(k => {
+    const kt = tokens(k).filter(w => !SKIP.has(w));
+    const ok = kt.length > 0 && kt.every(w => said.some(x => tokMatch(w, x)));
+    return { k, ok };
+  });
+}
+
+/* ================= GHI ÂM + NHẬN DẠNG GIỌNG NÓI ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const MIC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+let srBroken = false; // nếu nhận dạng lỗi hẳn thì tắt
+function micHelp(){
+  if (!window.isSecureContext) return 'Micro chỉ hoạt động khi mở app bằng link https:// (hoặc localhost). Hãy đưa app lên Netlify / GitHub Pages.';
+  if (!MIC_OK) return 'Trình duyệt này không hỗ trợ ghi âm. Hãy dùng Chrome (Android) hoặc Safari (iPhone) bản mới.';
+  return '';
+}
+async function askMic(){ // xin quyền rồi tắt ngay
+  const s = await navigator.mediaDevices.getUserMedia({ audio:true });
+  s.getTracks().forEach(t => t.stop());
+}
+function pickMime(){
+  const list = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+  try{ for (const m of list) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; }catch(e){}
+  return '';
+}
+const blobUrls = [];
+/**
+ * Tạo khối ghi âm. opts: {keywords, maxSec, liveKeywords, onStop(result), autoStart, startLabel}
+ */
+function Recorder(host, opts){
+  opts = Object.assign({ keywords:[], maxSec:60, liveKeywords:true, startLabel:'🎤 Bắt đầu nói' }, opts || {});
+  const useSR = !!SR && !srBroken;
+  const el = document.createElement('div'); el.className = 'rec';
+  el.innerHTML = `
+    <div class="rec-row"><button class="btn rec-btn">${opts.startLabel}</button><span class="rec-time"></span></div>
+    <div class="rec-msg small"></div>
+    <div class="rec-live hidden"><div class="small muted" style="margin-top:8px">📝 Máy nghe được:</div><div class="transcript"></div></div>
+    <div class="kw-live"></div>
+    <div class="playback hidden"><div class="small muted" style="margin-top:8px">🎧 Nghe lại bài nói của bạn:</div><audio controls preload="auto"></audio></div>`;
+  host.appendChild(el);
+  const $ = s => el.querySelector(s);
+  const btn = $('.rec-btn'), timeEl = $('.rec-time'), msg = $('.rec-msg'), live = $('.rec-live'), tr = $('.transcript'),
+        kwBox = $('.kw-live'), pb = $('.playback'), audio = $('audio');
+  let stream = null, mr = null, chunks = [], recog = null, recording = false, finalText = '', interim = '', tick = null, sec = 0, result = null;
+
+  const err0 = micHelp();
+  if (err0){ msg.innerHTML = '<div class="notice err">' + esc(err0) + '</div>'; btn.disabled = true; }
+
+  function renderKw(final){
+    if (!useSR || !opts.keywords.length) { kwBox.innerHTML = ''; return; }
+    if (!final && !opts.liveKeywords){ kwBox.innerHTML = ''; return; }
+    const res = checkKeywords(finalText + ' ' + interim, opts.keywords);
+    const n = res.filter(r => r.ok).length, pct = Math.round(n * 100 / res.length);
+    kwBox.innerHTML = (final ? `<div class="score">Bạn đã nói được ${n}/${res.length} từ khóa (${pct}%)</div>` : '<div class="small muted" style="margin-top:8px">Từ khóa (xanh = đã nói):</div>')
+      + '<div class="kwchips">' + res.map(r => `<span class="kwchip ${r.ok ? 'ok' : (final ? '' : 'wait')}">${r.ok ? '✓' : (final ? '✗' : '•')} ${markPh(esc(r.k))}</span>`).join('') + '</div>';
+    return pct;
+  }
+  function startSR(){
+    if (!useSR) return;
+    try{
+      recog = new SR(); recog.lang = 'en-US'; recog.continuous = false; recog.interimResults = true; recog.maxAlternatives = 1;
+      recog.onresult = e => {
+        interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++){
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += t + ' '; else interim += t;
+        }
+        tr.textContent = (finalText + interim).trim() || '…';
+        renderKw(false);
+      };
+      recog.onerror = e => {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'language-not-supported'){
+          srBroken = true; live.classList.add('hidden');
+        }
+      };
+      recog.onend = () => { if (recording && !srBroken){ try{ recog.start(); }catch(e){} } };
+      recog.start();
+      live.classList.remove('hidden'); tr.textContent = '…';
+    }catch(e){ recog = null; }
+  }
+  async function start(){
+    if (recording || btn.disabled) return;
+    stopSpeak();
+    finalText = ''; interim = ''; result = null; sec = 0;
+    pb.classList.add('hidden'); kwBox.innerHTML = ''; msg.innerHTML = '';
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    }catch(e){
+      msg.innerHTML = '<div class="notice err">Không mở được micro. Hãy bấm "Cho phép" khi trình duyệt hỏi quyền micro (hoặc vào cài đặt trang web để bật lại).</div>';
+      return;
+    }
+    const mime = pickMime();
+    try{ mr = new MediaRecorder(stream, mime ? { mimeType:mime } : undefined); }
+    catch(e){ mr = new MediaRecorder(stream); }
+    chunks = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      const blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
+      const url = URL.createObjectURL(blob); blobUrls.push(url);
+      audio.src = url; pb.classList.remove('hidden');
+      if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+      result.audioUrl = url;
+      opts.onStop && opts.onStop(result);
+    };
+    mr.start();
+    recording = true;
+    btn.textContent = '⏹ Nói xong'; btn.classList.add('rec-on');
+    timeEl.textContent = '0:00';
+    tick = setInterval(() => {
+      sec++;
+      const left = opts.maxSec - sec;
+      timeEl.textContent = fmt(sec) + (opts.maxSec ? ' / ' + fmt(opts.maxSec) : '');
+      if (opts.maxSec && left <= 0) stop();
+    }, 1000);
+    startSR();
+  }
+  function stop(){
+    if (!recording) return;
+    recording = false; clearInterval(tick);
+    btn.textContent = '🎤 Nói lại'; btn.classList.remove('rec-on');
+    if (recog){ try{ recog.stop(); }catch(e){} }
+    const pct = renderKw(true);
+    if (useSR && !finalText.trim() && !interim.trim()) tr.textContent = '(Máy chưa nghe rõ – hãy nói to, rõ hơn)';
+    result = { transcript:(finalText + interim).trim(), pct: (useSR && opts.keywords.length) ? pct : null, audioUrl:null, seconds:sec };
+    try{ mr && mr.state !== 'inactive' ? mr.stop() : (opts.onStop && opts.onStop(result)); }catch(e){ opts.onStop && opts.onStop(result); }
+  }
+  function destroy(){
+    recording = false; clearInterval(tick);
+    if (recog){ try{ recog.abort(); }catch(e){} }
+    try{ if (mr && mr.state !== 'inactive'){ mr.onstop = null; mr.stop(); } }catch(e){}
+    if (stream) stream.getTracks().forEach(t => t.stop());
+  }
+  btn.onclick = () => recording ? stop() : start();
+  cleanups.push(destroy);
+  if (opts.autoStart && !err0) start();
+  return { start, stop, destroy, el, isRecording: () => recording };
+}
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+/* ================= ĐIỀU HƯỚNG ================= */
+let cleanups = [];
+const app = document.getElementById('app');
+function runCleanups(){ cleanups.forEach(f => { try{ f(); }catch(e){} }); cleanups = []; stopSpeak(); }
+function go(hash){ location.hash = hash; }
+document.getElementById('backBtn').onclick = () => {
+  go('#/');
+};
+const ROUTES = {};
+function render(){
+  runCleanups();
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const name = parts[0] || 'home';
+  const fn = ROUTES[name] || ROUTES.home;
+  document.getElementById('backBtn').classList.toggle('hidden', name === 'home');
+  app.innerHTML = '';
+  window.scrollTo(0, 0);
+  try{ fn(parts.slice(1)); }
+  catch(e){ console.error(e); app.innerHTML = '<div class="notice err">Có lỗi: ' + esc(e.message) + '</div>'; }
+}
+window.addEventListener('hashchange', render);
+const setTitle = t => { document.getElementById('title').textContent = t; document.title = t === 'Luyện Nói B1' ? t : t + ' – Luyện Nói B1'; };
+
+/* chọn đề (chips) */
+function sectionChips(cur, base, opt){
+  opt = opt || {};
+  let h = '<div class="chips">';
+  if (opt.all) h += `<button class="chip ${cur === 'all' ? 'on' : ''}" data-sec="all">Tất cả</button>`;
+  h += `<button class="chip ${cur === 'common' ? 'on' : ''}" data-sec="common">Câu chung</button>`;
+  DATA.tests.forEach(t => h += `<button class="chip ${String(cur) === String(t.id) ? 'on' : ''}" data-sec="${t.id}">Đề ${t.id}</button>`);
+  h += '</div>';
+  const w = document.createElement('div'); w.innerHTML = h;
+  w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => go(base + '/' + b.dataset.sec));
+  setTimeout(() => { const on = w.querySelector('.chip.on'); if (on) on.scrollIntoView({ block:'nearest', inline:'center' }); }, 0);
+  return w;
+}
+function sectionTitle(sec){
+  if (sec === 'common') return '4 câu hỏi chung (đề nào cũng hỏi)';
+  if (sec === 'all') return 'Tất cả câu hỏi';
+  const t = testById(sec); return t ? t.title : '';
+}
+function profileNotice(items){
+  const need = items.some(it => { const p = P(it); return hasPlaceholder(p.answer) || p.keywords.some(hasPlaceholder); });
+  if (!need) return '';
+  return `<div class="notice">Chỗ <span class="ph">[màu vàng]</span> là thông tin của bạn. <a href="#/profile">Bấm vào đây để điền</a> – app sẽ tự thay vào câu mẫu.</div>`;
+}
+
+/* ================= TRANG CHỦ ================= */
+ROUTES.home = () => {
+  setTitle('Luyện Nói B1');
+  const total = ITEMS.length, k = ITEMS.filter(x => known.has(x.id)).length, pct = Math.round(k * 100 / total);
+  const filled = has(profile.hometown);
+  app.innerHTML = `
+    <div class="card">
+      <h2 style="margin-bottom:6px">Chào bạn 👋</h2>
+      <div class="small muted">Ôn thi Nói B1: 4 câu chung + 10 đề (Part 1, 2, 3).</div>
+      <div style="margin-top:12px" class="small"><b>Đã thuộc ${k}/${total} câu</b> (${pct}%)</div>
+      <div class="progress" style="margin-top:6px"><div style="width:${pct}%"></div></div>
+    </div>
+    ${filled ? '' : '<div class="notice">👉 Bước 1: vào <a href="#/profile"><b>Thông tin của tôi</b></a> để điền quê, gia đình… App sẽ tự sửa câu trả lời mẫu cho đúng với bạn.</div>'}
+    <div class="home-grid">
+      <a href="#/profile" class="wide"><span class="ic">🙋</span><div><b>Thông tin của tôi</b><br><span>Điền quê, gia đình… để cá nhân hóa câu mẫu</span></div></a>
+      <a href="#/learn"><span class="ic">📖</span><b>Học</b><span>Xem câu hỏi, câu mẫu, nghĩa, nghe đọc</span></a>
+      <a href="#/flash"><span class="ic">🃏</span><b>Thẻ ghi nhớ</b><span>Lật thẻ, đánh dấu đã thuộc</span></a>
+      <a href="#/keys"><span class="ic">🔑</span><b>Gợi ý từ khóa</b><span>Nhìn từ khóa, tự nói thành câu</span></a>
+      <a href="#/mock"><span class="ic">🎤</span><b>Thi thử</b><span>Giống thi thật, có ghi âm, chấm từ khóa</span></a>
+      <a href="#/phrases" class="wide"><span class="ic">🆘</span><div><b>Câu cứu nguy</b><br><span>Câu nói khi quên, khi cần thời gian nghĩ</span></div></a>
+    </div>
+    <p class="small muted center" style="margin-top:18px">Mẹo: bấm nút <b>${settings.slow ? '🐢 Chậm' : '🔊 Bình thường'}</b> ở góc trên để đổi tốc độ đọc.</p>`;
+};
+
+/* ================= THÔNG TIN CỦA TÔI ================= */
+ROUTES.profile = () => {
+  setTitle('Thông tin của tôi');
+  const p = profile;
+  const jobIdx = JOBS.findIndex(j => j[0] === p.jobEn);
+  const sibIdx = SIBS.findIndex(s => s[0] === p.sibEn);
+  app.innerHTML = `
+    <div class="card">
+      <p class="small muted" style="margin-top:0">Điền thông tin bằng <b>tiếng Anh không dấu</b> nếu có thể (ví dụ: <i>Nam Dinh</i>). Bỏ trống thì câu mẫu giữ nguyên.</p>
+      <label class="field"><span>Tên của bạn</span><small>Thay cho tên "Doanh" trong câu "My name is …"</small>
+        <input class="input" id="f_name" value="${esc(p.name || '')}" placeholder="Ví dụ: Lan"></label>
+      <label class="field"><span>Quê bạn ở đâu?</span><small>Câu: "I am from [your hometown]"</small>
+        <input class="input" id="f_home" value="${esc(p.hometown || '')}" placeholder="Ví dụ: Nam Dinh"></label>
+      <label class="field"><span>Gia đình bạn có mấy người?</span><small>Đề 10: "There are [four] people…"</small>
+        <select class="input" id="f_fam"><option value="">— chọn —</option>${[2,3,4,5,6,7,8].map(n => `<option value="${n}" ${String(p.family) === String(n) ? 'selected' : ''}>${n} người (${NUM_EN[n]})</option>`).join('')}</select></label>
+      <label class="field"><span>Ngoài bố, mẹ và bạn, còn có ai?</span><small>Đề 10: "my father, my mother, [my brother/sister] and me"</small>
+        <select class="input" id="f_sib"><option value="">— chọn —</option>${SIBS.map((s, i) => `<option value="${i}" ${i === sibIdx ? 'selected' : ''}>${s[1]} – ${s[0]}</option>`).join('')}<option value="custom" ${sibIdx < 0 && has(p.sibEn) ? 'selected' : ''}>Khác (tự gõ)</option></select>
+        <div class="grid2 ${sibIdx < 0 && has(p.sibEn) ? '' : 'hidden'}" id="sibCustom" style="margin-top:8px">
+          <input class="input" id="f_sibEn" value="${esc(p.sibEn || '')}" placeholder="English: my grandmother">
+          <input class="input" id="f_sibVi" value="${esc(p.sibVi || '')}" placeholder="Tiếng Việt: bà">
+        </div></label>
+      <label class="field"><span>Bạn có điện thoại đầu tiên năm bao nhiêu tuổi?</span><small>Đề 9: "when I was [15]"</small>
+        <input class="input" id="f_phone" type="number" inputmode="numeric" min="3" max="40" value="${esc(p.phoneAge || '')}" placeholder="Ví dụ: 15"></label>
+      <label class="field"><span>Hồi nhỏ bạn muốn làm nghề gì?</span><small>Đề 2: "I wanted to be a [teacher]"</small>
+        <select class="input" id="f_job"><option value="">— chọn —</option>${JOBS.map((j, i) => `<option value="${i}" ${i === jobIdx ? 'selected' : ''}>${j[1]} – ${j[0]}</option>`).join('')}<option value="custom" ${jobIdx < 0 && has(p.jobEn) ? 'selected' : ''}>Khác (tự gõ)</option></select>
+        <div class="grid2 ${jobIdx < 0 && has(p.jobEn) ? '' : 'hidden'}" id="jobCustom" style="margin-top:8px">
+          <input class="input" id="f_jobEn" value="${esc(p.jobEn || '')}" placeholder="English: dancer">
+          <input class="input" id="f_jobVi" value="${esc(p.jobVi || '')}" placeholder="Tiếng Việt: vũ công">
+        </div></label>
+      <button class="btn block green" id="saveBtn">💾 Lưu thông tin</button>
+    </div>
+    <div class="card" id="preview"></div>`;
+  const $ = id => document.getElementById(id);
+  $('f_sib').onchange = () => $('sibCustom').classList.toggle('hidden', $('f_sib').value !== 'custom');
+  $('f_job').onchange = () => $('jobCustom').classList.toggle('hidden', $('f_job').value !== 'custom');
+  function collect(){
+    const np = { name:$('f_name').value.trim(), hometown:$('f_home').value.trim(), family:$('f_fam').value, phoneAge:$('f_phone').value.trim() };
+    const sv = $('f_sib').value;
+    if (sv === 'custom'){ np.sibEn = $('f_sibEn').value.trim(); np.sibVi = $('f_sibVi').value.trim(); }
+    else if (sv !== ''){ np.sibEn = SIBS[sv][0]; np.sibVi = SIBS[sv][1]; }
+    const jv = $('f_job').value;
+    if (jv === 'custom'){ np.jobEn = $('f_jobEn').value.trim(); np.jobVi = $('f_jobVi').value.trim(); }
+    else if (jv !== ''){ np.jobEn = JOBS[jv][0]; np.jobVi = JOBS[jv][1]; }
+    return np;
+  }
+  function preview(){
+    const ids = ['c0', 'c1', 't10-p3-1', 't9-p1-1', 't2-p3-1'];
+    $('preview').innerHTML = '<h3>Xem trước câu trả lời của bạn</h3>' + ids.map(id => {
+      const it = ITEMS.find(x => x.id === id); const pp = P(it);
+      return `<div style="margin-bottom:12px"><div class="small muted">${esc(pp.question)}</div><div>${highlight(pp.answer, pp.keywords)}</div></div>`;
+    }).join('');
+  }
+  const form = app.querySelector('.card');
+  form.addEventListener('input', () => { profile = collect(); preview(); });
+  form.addEventListener('change', () => { profile = collect(); preview(); });
+  $('saveBtn').onclick = () => { profile = collect(); store.set('b1_profile', profile); toast('✅ Đã lưu thông tin'); preview(); };
+  cleanups.push(() => { profile = store.get('b1_profile', {}) || {}; }); // rời trang mà chưa lưu thì bỏ thay đổi
+  preview();
+};
+
+/* ================= HỌC ================= */
+function itemCard(it, opts){
+  opts = opts || {};
+  const p = P(it);
+  const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `
+    <span class="tag">${esc(it.label)}</span>
+    <div class="q"><div>${markPh(esc(p.question))}</div>${sayBtn(p.question)}</div>
+    <div class="ans"><div>${highlight(p.answer, p.keywords)}</div>${sayBtn(p.answer)}</div>
+    <div class="vi">🇻🇳 ${markPh(esc(p.meaningVi))}</div>
+    ${p.vocab ? `<div class="vocab">📚 ${esc(p.vocab)}</div>` : ''}
+    <label class="known-toggle"><input type="checkbox" ${known.has(it.id) ? 'checked' : ''}> Đã thuộc câu này</label>`;
+  d.querySelector('input').onchange = e => { e.target.checked ? known.add(it.id) : known.delete(it.id); saveKnown(); };
+  return d;
+}
+ROUTES.learn = args => {
+  const sec = args[0] || 'common';
+  setTitle('Học');
+  app.appendChild(sectionChips(sec, '#/learn'));
+  const items = itemsOf(sec);
+  const h = document.createElement('div');
+  h.innerHTML = `<h2>${esc(sectionTitle(sec))}</h2>${profileNotice(items)}<p class="small muted" style="margin-top:-6px">Từ khóa <b class="kw">màu đỏ</b> là từ phải nói được. Bấm 🔊 để nghe.</p>`;
+  app.appendChild(h);
+  let lastPart = '';
+  items.forEach(it => {
+    if (it.part === 'p2' && lastPart !== 'p2'){
+      const t = document.createElement('h3'); t.textContent = 'Part 2'; t.style.margin = '18px 0 8px'; app.appendChild(t);
+    } else if (it.part !== lastPart && it.part !== 'common'){
+      const t = document.createElement('h3'); t.textContent = it.part === 'p1' ? 'Part 1' : 'Part 3'; t.style.margin = '18px 0 8px'; app.appendChild(t);
+    }
+    lastPart = it.part;
+    app.appendChild(itemCard(it));
+  });
+  if (sec !== 'common'){
+    const n = DATA.tests.findIndex(t => String(t.id) === String(sec));
+    const nx = document.createElement('div'); nx.className = 'row';
+    if (n > 0) nx.innerHTML += `<a class="btn ghost" href="#/learn/${DATA.tests[n-1].id}">‹ Đề ${DATA.tests[n-1].id}</a>`;
+    if (n < DATA.tests.length - 1) nx.innerHTML += `<a class="btn" href="#/learn/${DATA.tests[n+1].id}">Đề ${DATA.tests[n+1].id} ›</a>`;
+    app.appendChild(nx);
+  } else {
+    const nx = document.createElement('div'); nx.innerHTML = `<a class="btn block" href="#/learn/1">Sang Đề 1 ›</a>`; app.appendChild(nx);
+  }
+};
+
+/* ================= THẺ GHI NHỚ ================= */
+ROUTES.flash = args => {
+  const sec = args[0] || 'common';
+  setTitle('Thẻ ghi nhớ');
+  app.appendChild(sectionChips(sec, '#/flash', { all:true }));
+  const all = itemsOf(sec);
+  const wrap = document.createElement('div'); app.appendChild(wrap);
+  let onlyNew = !!settings.flashOnlyNew;
+  let queue = [], doneCount = 0, total = 0, flipped = false;
+
+  function build(){
+    queue = all.filter(it => !onlyNew || !known.has(it.id));
+    if (settings.flashShuffle) queue.sort(() => Math.random() - 0.5);
+    total = queue.length; doneCount = 0; show();
+  }
+  function header(){
+    return `<h2>${esc(sectionTitle(sec))}</h2>
+      <div class="row small" style="margin-bottom:10px">
+        <label class="known-toggle" style="margin:0"><input type="checkbox" id="onlyNew" ${onlyNew ? 'checked' : ''}> Chỉ câu chưa thuộc</label>
+        <label class="known-toggle" style="margin:0"><input type="checkbox" id="shuf" ${settings.flashShuffle ? 'checked' : ''}> Trộn ngẫu nhiên</label>
+      </div>`;
+  }
+  function bindHeader(){
+    wrap.querySelector('#onlyNew').onchange = e => { onlyNew = e.target.checked; settings.flashOnlyNew = onlyNew; saveSettings(); build(); };
+    wrap.querySelector('#shuf').onchange = e => { settings.flashShuffle = e.target.checked; saveSettings(); build(); };
+  }
+  function show(){
+    stopSpeak(); flipped = false;
+    if (!queue.length){
+      const k = all.filter(it => known.has(it.id)).length;
+      wrap.innerHTML = header() + `<div class="card center"><div style="font-size:54px">🎉</div><h2>Xong bộ thẻ!</h2>
+        <p>Bạn đã thuộc <b>${k}/${all.length}</b> câu của phần này.</p>
+        <div class="row"><button class="btn ghost" id="again">🔁 Ôn lại tất cả</button>${sec !== 'all' && sec !== 'common' && Number(sec) < DATA.tests.length ? `<a class="btn" href="#/flash/${Number(sec) + 1}">Đề tiếp ›</a>` : ''}</div></div>`;
+      bindHeader();
+      wrap.querySelector('#again').onclick = () => { onlyNew = false; settings.flashOnlyNew = false; saveSettings(); build(); };
+      return;
+    }
+    const it = queue[0], p = P(it);
+    const progress = total ? Math.round(doneCount * 100 / total) : 0;
+    wrap.innerHTML = header() + `
+      <div class="small muted">Đã thuộc trong lượt này: ${doneCount}/${total} • Còn ${queue.length} thẻ</div>
+      <div class="progress" style="margin:6px 0 12px"><div style="width:${progress}%"></div></div>
+      <div class="flash" id="flash"><div class="flash-inner">
+        <div class="face front"><span class="tag">${esc(it.part === 'common' ? it.label : 'Đề ' + it.testId + ' • ' + it.label)}</span>
+          <div class="big-q">${markPh(esc(p.question))}</div>
+          <div class="center">${sayBtn(p.question)}</div>
+          <div class="hint">👆 Chạm vào thẻ để xem câu trả lời</div></div>
+        <div class="face back"><span class="tag">Câu trả lời mẫu</span>
+          <div class="ans" style="margin-top:4px"><div>${highlight(p.answer, p.keywords)}</div>${sayBtn(p.answer)}</div>
+          <div class="vi">🇻🇳 ${markPh(esc(p.meaningVi))}</div>
+          <div class="hint">👆 Chạm để lật lại</div></div>
+      </div></div>
+      <div class="row hidden" id="judge">
+        <button class="btn red" id="no">🔁 Chưa thuộc</button>
+        <button class="btn green" id="yes">✅ Đã thuộc</button>
+      </div>
+      <p class="small muted center" id="flipHint">Hãy tự nói câu trả lời trước, rồi mới lật thẻ.</p>`;
+    bindHeader();
+    const fl = wrap.querySelector('#flash');
+    const sizeIt = () => { // chiều cao thẻ theo mặt dài hơn
+      const faces = fl.querySelectorAll('.face'); let hmax = 300;
+      faces.forEach(f => { f.style.position = 'relative'; hmax = Math.max(hmax, f.scrollHeight); f.style.position = ''; });
+      fl.querySelector('.flash-inner').style.minHeight = hmax + 'px';
+    };
+    sizeIt();
+    fl.onclick = e => {
+      if (e.target.closest('[data-say]')) return;
+      flipped = !flipped; fl.classList.toggle('flipped', flipped);
+      wrap.querySelector('#judge').classList.remove('hidden'); wrap.querySelector('#flipHint').classList.add('hidden');
+    };
+    wrap.querySelector('#yes').onclick = () => { known.add(it.id); saveKnown(); queue.shift(); doneCount++; show(); };
+    wrap.querySelector('#no').onclick = () => {
+      known.delete(it.id); saveKnown();
+      const c = queue.shift(); queue.splice(Math.min(3, queue.length), 0, c); // hỏi lại sau 3 thẻ
+      show();
+    };
+  }
+  build();
+};
+
+/* ================= GỢI Ý TỪ KHÓA ================= */
+ROUTES.keys = args => {
+  const sec = args[0] || 'common';
+  let idx = Math.max(0, parseInt(args[1] || '0', 10) || 0);
+  setTitle('Gợi ý từ khóa');
+  app.appendChild(sectionChips(sec, '#/keys'));
+  const items = itemsOf(sec);
+  if (idx >= items.length) idx = 0;
+  const it = items[idx], p = P(it);
+  const box = document.createElement('div'); app.appendChild(box);
+  box.innerHTML = `
+    <div class="small muted" style="margin-bottom:6px">${esc(sectionTitle(sec))} • Câu ${idx + 1}/${items.length}</div>
+    ${profileNotice([it])}
+    <div class="card">
+      <span class="tag">${esc(it.label)}</span>
+      <div class="q"><div>${markPh(esc(p.question))}</div>${sayBtn(p.question)}</div>
+      <div class="small muted" style="margin-top:10px">🔑 Dùng các từ khóa này để tự nói thành câu:</div>
+      <div class="kwchips">${p.keywords.map(k => `<span class="kwchip neutral">${markPh(esc(k))}</span>`).join('')}</div>
+      <div id="recHost"></div>
+    </div>
+    <button class="btn block ghost" id="reveal">👀 Xem câu mẫu</button>
+    <div class="card hidden" id="model" style="margin-top:14px">
+      <div class="ans" style="margin-top:0"><div>${highlight(p.answer, p.keywords)}</div>${sayBtn(p.answer)}</div>
+      <div class="vi">🇻🇳 ${markPh(esc(p.meaningVi))}</div>
+      ${p.vocab ? `<div class="vocab">📚 ${esc(p.vocab)}</div>` : ''}
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn gray" id="prev" ${idx === 0 ? 'disabled' : ''}>‹ Câu trước</button>
+      <button class="btn" id="next">${idx < items.length - 1 ? 'Câu tiếp ›' : (sec === 'common' ? 'Sang Đề 1 ›' : Number(sec) < DATA.tests.length ? 'Đề tiếp ›' : 'Về đầu')}</button>
+    </div>`;
+  const recHost = box.querySelector('#recHost');
+  if (MIC_OK && window.isSecureContext){
+    const t = document.createElement('div'); t.className = 'small muted'; t.style.marginTop = '8px';
+    t.textContent = SR && !srBroken ? '🎤 Ghi âm để máy kiểm tra bạn nói được bao nhiêu từ khóa (không bắt buộc):' : '🎤 Ghi âm để tự nghe lại (không bắt buộc):';
+    recHost.appendChild(t);
+    Recorder(recHost, { keywords:p.keywords, maxSec: it.part === 'p2' ? 120 : 60, liveKeywords:true, startLabel:'🎤 Nói thử' });
+  }
+  box.querySelector('#reveal').onclick = e => { box.querySelector('#model').classList.remove('hidden'); e.target.classList.add('hidden'); };
+  box.querySelector('#prev').onclick = () => go('#/keys/' + sec + '/' + (idx - 1));
+  box.querySelector('#next').onclick = () => {
+    if (idx < items.length - 1) go('#/keys/' + sec + '/' + (idx + 1));
+    else if (sec !== 'common' && Number(sec) < DATA.tests.length) go('#/keys/' + (Number(sec) + 1) + '/0');
+    else if (sec === 'common') go('#/keys/1/0');
+    else go('#/keys/common/0');
+  };
+};
+
+/* ================= CÂU CỨU NGUY ================= */
+ROUTES.phrases = () => {
+  setTitle('Câu cứu nguy');
+  app.innerHTML = `<p class="small muted" style="margin-top:0">Dùng khi quên, khi không nghe rõ, hoặc cần thêm thời gian để nghĩ. Bấm 🔊 để nghe và nói theo.</p>` +
+    DATA.usefulPhrases.map(ph => `<div class="card phrase"><div><b>${esc(ph.en)}</b><div class="muted small">${esc(ph.vi)}</div></div>${sayBtn(ph.en)}</div>`).join('');
+};
+
+/* ================= THI THỬ ================= */
+let mockState = null;
+ROUTES.mock = () => {
+  setTitle('Thi thử');
+  if (mockState && mockState.running){ mockStep(); return; }
+  const help = micHelp();
+  app.innerHTML = `
+    ${help ? `<div class="notice err">⚠️ ${esc(help)}<br>Bạn vẫn có thể thi thử nhưng không ghi âm được.</div>` : ''}
+    <div class="card">
+      <h2>Thi thử giống thi thật</h2>
+      <ol class="small" style="padding-left:20px;margin:0 0 12px">
+        <li>Máy đọc <b>4 câu hỏi chung</b> + <b>3 câu Part 1</b>. Nghe xong thì trả lời (máy tự ghi âm).</li>
+        <li><b>Part 2:</b> 1 phút chuẩn bị, sau đó nói <b>2 phút</b>.</li>
+        <li><b>Part 3:</b> trả lời 2 câu hỏi.</li>
+      </ol>
+      ${SR ? '<div class="small muted">✅ Trình duyệt này nhận dạng được giọng nói: máy sẽ chấm % từ khóa bạn nói được.</div>' : '<div class="small muted">ℹ️ Trình duyệt này không nhận dạng giọng nói – vẫn ghi âm và nghe lại được.</div>'}
+    </div>
+    <div class="card">
+      <label class="field"><span>Chọn đề</span>
+        <select class="input" id="mTest">${DATA.tests.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></label>
+      <label class="known-toggle"><input type="checkbox" id="mShow" ${settings.showText ? 'checked' : ''}> Hiện chữ câu hỏi (bỏ chọn để luyện nghe như thi thật)</label>
+      <div class="row" style="margin-top:14px">
+        <button class="btn ghost" id="mRand">🎲 Bốc thăm</button>
+        <button class="btn green" id="mStart">▶ Bắt đầu thi</button>
+      </div>
+    </div>`;
+  const sel = document.getElementById('mTest');
+  document.getElementById('mRand').onclick = () => {
+    const t = DATA.tests[Math.floor(Math.random() * DATA.tests.length)];
+    sel.value = t.id; toast('🎲 Bốc được: ' + t.title);
+  };
+  document.getElementById('mStart').onclick = async () => {
+    unlockTTS();
+    settings.showText = document.getElementById('mShow').checked; saveSettings();
+    const t = testById(sel.value);
+    const steps = [];
+    ITEMS.filter(x => x.part === 'common').forEach((it, i) => steps.push({ type:'q', item:it, head:'Câu hỏi chung ' + (i + 1) + '/4' }));
+    ITEMS.filter(x => x.testId === t.id && x.part === 'p1').forEach((it, i) => steps.push({ type:'q', item:it, head:'Part 1 – Câu ' + (i + 1) + '/3' }));
+    steps.push({ type:'p2', item:ITEMS.find(x => x.testId === t.id && x.part === 'p2'), head:'Part 2 – Bài nói' });
+    ITEMS.filter(x => x.testId === t.id && x.part === 'p3').forEach((it, i) => steps.push({ type:'q', item:it, head:'Part 3 – Câu ' + (i + 1) + '/2' }));
+    mockState = { running:true, test:t, steps, i:0, results:[], canRecord:false };
+    if (!help){
+      try{ await askMic(); mockState.canRecord = true; }
+      catch(e){ toast('Không có quyền micro – thi không ghi âm'); }
+    }
+    mockStep();
+  };
+};
+function beep(){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext; const ctx = new C();
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; g.gain.value = 0.15;
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
+    setTimeout(() => ctx.close && ctx.close(), 600);
+  }catch(e){}
+}
+function mockStep(){
+  runCleanupsKeepState();
+  const st = mockState; const step = st.steps[st.i];
+  if (!step){ mockSummary(); return; }
+  setTitle('Thi thử – ' + 'Đề ' + st.test.id);
+  const it = step.item, p = P(it);
+  app.innerHTML = `
+    <div class="steps">${st.steps.map((s, j) => `<i class="${j < st.i ? 'done' : j === st.i ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="card" id="stepCard">
+      <span class="tag">${esc(step.head)}</span>
+      <div id="qText" class="q ${settings.showText || step.type === 'p2' ? '' : 'hidden'}" style="font-size:22px"><div>${markPh(esc(p.question))}</div></div>
+      <div id="qHidden" class="${settings.showText || step.type === 'p2' ? 'hidden' : ''}"><p class="muted">🎧 Hãy nghe câu hỏi…</p><button class="btn gray" id="showQ">Hiện chữ câu hỏi</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="replay">🔊 Nghe lại câu hỏi</button></div>
+      <div id="stage"></div>
+      <div id="recHost"></div>
+    </div>
+    <div id="after" class="hidden">
+      <details class="card"><summary>👀 Xem câu trả lời mẫu</summary>
+        <div class="ans"><div>${highlight(p.answer, p.keywords)}</div>${sayBtn(p.answer)}</div>
+        <div class="vi">🇻🇳 ${markPh(esc(p.meaningVi))}</div></details>
+    </div>
+    <div class="row">
+      <button class="btn gray" id="quit">✖ Dừng thi</button>
+      <button class="btn" id="nextQ">${st.i < st.steps.length - 1 ? 'Câu tiếp ›' : 'Xem kết quả ›'}</button>
+    </div>`;
+  const $ = id => document.getElementById(id);
+  const showQ = $('showQ'); if (showQ) showQ.onclick = () => { $('qText').classList.remove('hidden'); $('qHidden').classList.add('hidden'); };
+  $('quit').onclick = () => { if (confirm('Dừng bài thi thử?')){ mockState = null; render(); } };
+  let rec = null;
+  const entry = { head:step.head, item:it, res:null };
+  st.results[st.i] = entry;
+  const stage = $('stage'), recHost = $('recHost');
+  $('nextQ').onclick = () => {
+    if (rec && rec.isRecording()) rec.stop();
+    st.i++; mockStep();
+  };
+  function makeRec(maxSec, autoStart){
+    if (!st.canRecord){
+      recHost.innerHTML = '<p class="muted small">(Không ghi âm được – hãy tự nói thành tiếng.)</p>';
+      $('after').classList.remove('hidden'); return;
+    }
+    rec = Recorder(recHost, {
+      keywords:p.keywords, maxSec, liveKeywords:false, autoStart,
+      onStop: r => { entry.res = r; const a = document.getElementById('after'); if (a) a.classList.remove('hidden'); }
+    });
+  }
+
+  if (step.type === 'q'){
+    let started = false;
+    const startAnswer = () => {
+      if (started) return; started = true;
+      stage.innerHTML = '<p class="phase" style="margin-top:12px">🎤 Mời bạn trả lời (tối đa 1 phút)</p>';
+      makeRec(60, true);
+    };
+    stage.innerHTML = `<p class="phase" style="margin-top:12px">🔊 Máy đang đọc câu hỏi…</p><div class="center"><button class="btn gray" id="skipRead">Trả lời luôn</button></div>`;
+    $('skipRead').onclick = () => { stopSpeak(); startAnswer(); };
+    $('replay').onclick = () => { if (rec && rec.isRecording()) rec.stop(); speak(p.question); };
+    setTimeout(() => speak(p.question, startAnswer), 300);
+  } else {
+    // PART 2
+    const tw = document.createElement('div');
+    tw.innerHTML = `<details style="margin-top:8px"><summary>💡 Gợi ý từ khóa</summary><div class="kwchips">${p.keywords.map(k => `<span class="kwchip neutral">${markPh(esc(k))}</span>`).join('')}</div></details>`;
+    stage.appendChild(tw);
+    const ph = document.createElement('div'); stage.appendChild(ph);
+    $('replay').onclick = () => speak(p.question);
+    let left = 60, timer = null;
+    const speakNow = () => {
+      clearInterval(timer); stopSpeak(); beep();
+      ph.innerHTML = '<p class="phase" style="margin-top:12px">🎤 Bắt đầu nói! Bạn có 2 phút.</p>';
+      makeRec(120, true);
+      if (!st.canRecord){ // vẫn đếm 2 phút
+        let l2 = 120; ph.innerHTML += `<div class="timer" id="t2">${fmt(l2)}</div>`;
+        timer = setInterval(() => { l2--; const t = $('t2'); if (t){ t.textContent = fmt(Math.max(0, l2)); t.classList.toggle('warn', l2 <= 15); } if (l2 <= 0){ clearInterval(timer); beep(); } }, 1000);
+      }
+    };
+    ph.innerHTML = `<p class="phase" style="margin-top:12px">⏳ Thời gian chuẩn bị</p><div class="timer" id="t1">1:00</div>
+      <div class="center"><button class="btn green" id="goNow">🎤 Nói luôn</button></div>`;
+    $('goNow').onclick = speakNow;
+    timer = setInterval(() => {
+      left--; const t = $('t1');
+      if (t){ t.textContent = fmt(Math.max(0, left)); t.classList.toggle('warn', left <= 10); }
+      if (left <= 0) speakNow();
+    }, 1000);
+    cleanups.push(() => clearInterval(timer));
+    setTimeout(() => speak(p.question), 300);
+  }
+}
+function runCleanupsKeepState(){ runCleanups(); }
+function mockSummary(){
+  const st = mockState; st.running = false;
+  setTitle('Kết quả thi thử');
+  const scored = st.results.filter(r => r && r.res && r.res.pct != null);
+  const avg = scored.length ? Math.round(scored.reduce((a, r) => a + r.res.pct, 0) / scored.length) : null;
+  app.innerHTML = `
+    <div class="card center">
+      <div style="font-size:50px">🏁</div><h2>Hoàn thành ${esc(st.test.title)}</h2>
+      ${avg != null ? `<div class="score" style="font-size:28px">Trung bình: ${avg}% từ khóa</div><p class="small muted">Mục tiêu: trên 60% mỗi câu.</p>` : '<p class="muted small">Nghe lại các bản ghi bên dưới và so với câu mẫu.</p>'}
+    </div>
+    <div class="card" id="sumList"><h3>Chi tiết từng câu</h3></div>
+    <div class="row"><button class="btn ghost" id="again">🔁 Thi lại đề này</button><button class="btn" id="other">🎲 Thi đề khác</button></div>`;
+  const list = document.getElementById('sumList');
+  st.results.forEach(r => {
+    if (!r) return;
+    const p = P(r.item), d = document.createElement('div'); d.className = 'sum-item';
+    const res = r.res;
+    let kwHtml = '';
+    if (res && res.pct != null){
+      const chk = checkKeywords(res.transcript, p.keywords);
+      kwHtml = `<div class="small"><b>${res.pct}%</b> từ khóa</div><div class="kwchips">${chk.map(c => `<span class="kwchip ${c.ok ? 'ok' : ''}">${c.ok ? '✓' : '✗'} ${markPh(esc(c.k))}</span>`).join('')}</div>`
+        + (res.transcript ? `<div class="small muted">Bạn nói: “${esc(res.transcript)}”</div>` : '');
+    }
+    d.innerHTML = `<span class="tag">${esc(r.head)}</span><div style="font-weight:700">${markPh(esc(p.question))}</div>${kwHtml}
+      ${res && res.audioUrl ? `<audio controls src="${res.audioUrl}"></audio>` : '<div class="small muted">(Không có bản ghi)</div>'}
+      <details><summary>Câu mẫu</summary><div>${highlight(p.answer, p.keywords)}</div></details>`;
+    list.appendChild(d);
+  });
+  document.getElementById('again').onclick = () => {
+    const t = st.test; mockState = Object.assign({}, st, { running:true, i:0, results:[] }); mockState.test = t; mockStep();
+  };
+  document.getElementById('other').onclick = () => { mockState = null; render(); };
+}
+
+/* ================= KHỞI ĐỘNG ================= */
+render();
+</script>
+</body>
+</html>
