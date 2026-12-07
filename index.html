@@ -1130,12 +1130,46 @@ const hasPlaceholder = s => /\[[^\]]+\]/.test(s || '');
 /* ================= ĐỌC TIẾNG ANH (speechSynthesis) ================= */
 const TTS_OK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 let voices = [], speakToken = 0;
-function loadVoices(){ try{ voices = speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
-if (TTS_OK){ loadVoices(); try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){} }
+const voiceListeners = new Set(); // các trang muốn biết khi danh sách giọng thay đổi
+const voiceKey = v => v.voiceURI || v.name;
+function loadVoices(){
+  let list = [];
+  try{ list = speechSynthesis.getVoices() || []; }catch(e){ list = []; }
+  const changed = list.length !== voices.length || list.some((v, i) => voiceKey(v) !== voiceKey(voices[i]));
+  voices = list;
+  if (changed) voiceListeners.forEach(f => { try{ f(); }catch(e){} });
+}
+if (TTS_OK){
+  loadVoices();
+  try{
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    else speechSynthesis.onvoiceschanged = loadVoices;
+  }catch(e){ try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e2){} }
+  // Một số trình duyệt (Safari) không phát sự kiện voiceschanged: hỏi lại vài lần trong 10 giây đầu
+  let tries = 0;
+  const poll = setInterval(() => { loadVoices(); if (++tries >= 20) clearInterval(poll); }, 500);
+}
+/** Tất cả giọng tiếng Anh trên thiết bị (lang bắt đầu bằng "en") */
+function englishVoices(){
+  return voices.filter(v => /^en/i.test(v.lang || ''))
+    .slice().sort((a, b) => (a.lang || '').localeCompare(b.lang || '') || a.name.localeCompare(b.name));
+}
+/** Giọng mặc định: "Google US English" → en-US → en-GB → giọng tiếng Anh bất kỳ */
+function defaultVoice(){
+  const en = englishVoices();
+  return en.find(v => /Google US English/i.test(v.name))
+      || en.find(v => /^en[-_]US/i.test(v.lang))
+      || en.find(v => /^en[-_]GB/i.test(v.lang))
+      || en[0] || null;
+}
+/** Giọng đang dùng: giọng người dùng đã chọn (nếu còn trên máy), nếu không thì giọng mặc định */
 function pickVoice(){
-  const en = voices.filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang));
-  return en.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Microsoft/i.test(v.name))
-      || en.find(v => /en[-_]US/i.test(v.lang)) || en.find(v => /en[-_]GB/i.test(v.lang)) || en[0] || null;
+  if (settings.voice){
+    const en = englishVoices();
+    const v = en.find(x => voiceKey(x) === settings.voice) || en.find(x => x.name === settings.voiceName);
+    if (v) return v;
+  }
+  return defaultVoice();
 }
 function stopSpeak(){ speakToken++; if (TTS_OK) try{ speechSynthesis.cancel(); }catch(e){} }
 function speak(text, onend){
@@ -1151,7 +1185,7 @@ function speak(text, onend){
     if (i >= parts.length){ done(); return; }
     const seg = parts[i++].trim(); if (!seg){ next(); return; }
     const u = new SpeechSynthesisUtterance(seg);
-    u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v;
+    const v = pickVoice(); u.lang = v && v.lang ? v.lang : 'en-US'; if (v) u.voice = v;
     u.rate = settings.slow ? 0.7 : 0.95;
     u.onend = next; u.onerror = next;
     try{ speechSynthesis.speak(u); }catch(e){ done(); }
@@ -1394,6 +1428,7 @@ ROUTES.home = () => {
       <a href="#/keys"><span class="ic">🔑</span><b>Gợi ý từ khóa</b><span>Nhìn từ khóa, tự nói thành câu</span></a>
       <a href="#/mock"><span class="ic">🎤</span><b>Thi thử</b><span>Giống thi thật, có ghi âm, chấm từ khóa</span></a>
       <a href="#/phrases" class="wide"><span class="ic">🆘</span><div><b>Câu cứu nguy</b><br><span>Câu nói khi quên, khi cần thời gian nghĩ</span></div></a>
+      <a href="#/settings" class="wide"><span class="ic">⚙️</span><div><b>Cài đặt</b><br><span>Chọn giọng đọc, tốc độ đọc</span></div></a>
     </div>
     <p class="small muted center" style="margin-top:18px">Mẹo: bấm nút <b>${settings.slow ? '🐢 Chậm' : '🔊 Bình thường'}</b> ở góc trên để đổi tốc độ đọc.</p>`;
 };
@@ -1630,6 +1665,69 @@ ROUTES.keys = args => {
 };
 
 /* ================= CÂU CỨU NGUY ================= */
+/* ================= CÀI ĐẶT ================= */
+ROUTES.settings = () => {
+  setTitle('Cài đặt');
+  const SAMPLE = 'Hello! I am a student. In my free time, I like reading novels and playing games.';
+  app.innerHTML = `
+    <div class="card">
+      <h2>🗣️ Giọng đọc tiếng Anh</h2>
+      <div id="voiceBox"></div>
+    </div>
+    <div class="card">
+      <h2>🐢 Tốc độ đọc</h2>
+      <div class="row">
+        <button class="btn ${settings.slow ? '' : 'ghost'}" id="spSlow">🐢 Chậm</button>
+        <button class="btn ${settings.slow ? 'ghost' : ''}" id="spNormal">🔊 Bình thường</button>
+      </div>
+      <p class="small muted" style="margin-bottom:0">Cũng đổi được bằng nút ở góc trên màn hình.</p>
+    </div>`;
+  const box = document.getElementById('voiceBox');
+  function drawVoices(){
+    if (!TTS_OK){ box.innerHTML = '<div class="notice err">Trình duyệt này không hỗ trợ đọc tiếng Anh. Hãy dùng Chrome hoặc Safari bản mới.</div>'; return; }
+    const en = englishVoices(), def = defaultVoice(), cur = pickVoice();
+    if (!en.length){
+      box.innerHTML = `<div class="notice">⏳ Đang tải danh sách giọng… Nếu chờ lâu vẫn không có, thiết bị chưa cài giọng tiếng Anh:<br>
+        • Android: Cài đặt → Hệ thống → Ngôn ngữ → Chuyển văn bản thành giọng nói → cài tiếng Anh.<br>
+        • iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → English.</div>
+        <button class="btn ghost block" id="vTest">▶ Nghe thử</button>`;
+      document.getElementById('vTest').onclick = () => speak(SAMPLE);
+      return;
+    }
+    const selKey = settings.voice && en.some(v => voiceKey(v) === settings.voice) ? settings.voice : '';
+    box.innerHTML = `
+      <label class="field" style="margin-bottom:10px"><span>Chọn giọng (${en.length} giọng tiếng Anh trên máy này)</span>
+        <select class="input" id="vSel">
+          <option value="">⭐ Tự động${def ? ' – ' + esc(def.name) + ' (' + esc(def.lang) + ')' : ''}</option>
+          ${en.map(v => `<option value="${esc(voiceKey(v))}" ${voiceKey(v) === selKey ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})${v.localService === false ? ' ☁️' : ''}</option>`).join('')}
+        </select></label>
+      <button class="btn green block" id="vTest">▶ Nghe thử</button>
+      <p class="small muted" style="margin-bottom:0">Đang dùng: <b>${cur ? esc(cur.name) + ' (' + esc(cur.lang) + ')' : 'giọng mặc định của máy'}</b>.
+        ${settings.voice && !selKey ? '<br>⚠️ Giọng bạn chọn trước đây không có trên máy này, app dùng giọng tự động.' : ''}
+        ${en.some(v => v.localService === false) ? '<br>☁️ = giọng online, cần có mạng.' : ''}</p>`;
+    document.getElementById('vSel').onchange = e => {
+      const key = e.target.value;
+      const v = en.find(x => voiceKey(x) === key);
+      settings.voice = key || ''; settings.voiceName = v ? v.name : '';
+      saveSettings();
+      drawVoices();
+      speak(SAMPLE);
+    };
+    document.getElementById('vTest').onclick = () => speak(SAMPLE);
+  }
+  drawVoices();
+  voiceListeners.add(drawVoices);
+  cleanups.push(() => voiceListeners.delete(drawVoices));
+  const setSpeed = slow => () => {
+    settings.slow = slow; saveSettings(); updateSpeedBtn();
+    document.getElementById('spSlow').classList.toggle('ghost', !slow);
+    document.getElementById('spNormal').classList.toggle('ghost', slow);
+    speak(SAMPLE);
+  };
+  document.getElementById('spSlow').onclick = setSpeed(true);
+  document.getElementById('spNormal').onclick = setSpeed(false);
+};
+
 ROUTES.phrases = () => {
   setTitle('Câu cứu nguy');
   app.innerHTML = `<p class="small muted" style="margin-top:0">Dùng khi quên, khi không nghe rõ, hoặc cần thêm thời gian để nghĩ. Bấm 🔊 để nghe và nói theo.</p>` +
